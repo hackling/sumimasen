@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#2B4A7E"/>
+  <rect x="136" y="120" width="240" height="272" rx="28" fill="#F4F6F8" transform="rotate(-6 256 256)"/>
+  <text x="256" y="330" text-anchor="middle" font-family="Noto Serif CJK JP" font-weight="600" font-size="200" fill="#2B4A7E">す</text>
+  <circle cx="352" cy="372" r="34" fill="#C9622F"/>
+</svg>

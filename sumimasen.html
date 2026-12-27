@@ -1,0 +1,728 @@
+<title>Sumimasen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a one-hand phone app. Sticky header, scrolling content, fixed bottom tab bar (noren-blue). */
+:root {
+  --paper: #F4F6F8;
+  --card: #FFFFFF;
+  --ink: #1A2332;
+  --muted: #5B6677;
+  --line: #DCE1E8;
+  --ai: #2B4A7E;          /* indigo, the noren curtain */
+  --ai-ink: #FFFFFF;
+  --kaki: #C9622F;        /* persimmon accent */
+  --them: #E6ECF6;
+  --you: #FBEBDF;
+  --good: #2F7D4F;
+  --bad: #B23A3A;
+  --f-jp: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+  --f-jp-display: "Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho", "Hiragino Sans", serif;
+  --f-ui: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10151D; --card: #18202B; --ink: #E6EAF0; --muted: #98A2B3; --line: #283241;
+    --ai: #8DAEE6; --ai-ink: #0E1522; --kaki: #EB9662; --them: #1C2840; --you: #392417;
+    --good: #6CC592; --bad: #EC7A7A; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10151D; --card: #18202B; --ink: #E6EAF0; --muted: #98A2B3; --line: #283241;
+  --ai: #8DAEE6; --ai-ink: #0E1522; --kaki: #EB9662; --them: #1C2840; --you: #392417;
+  --good: #6CC592; --bad: #EC7A7A; color-scheme: dark;
+}
+html, body { height: 100%; }
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--f-ui); font-size: 16px; line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.wrap {
+  max-width: 640px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 calc(88px + env(safe-area-inset-bottom, 0px));
+}
+header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper);
+  padding-block: 14px 10px; display: flex; flex-direction: column; gap: 10px;
+}
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.brand h1 { margin: 0; font-family: var(--f-jp-display); font-size: 1.6rem; font-weight: 600; letter-spacing: .02em; color: var(--ai); }
+.brand span { color: var(--muted); font-size: .9rem; }
+.brand .spacer { flex: 1; }
+.toggle { font: inherit; font-size: .8rem; border: 1px solid var(--line); background: var(--card); color: var(--muted); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+.toggle[aria-pressed="true"] { color: var(--ai); border-color: var(--ai); }
+
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 2px 4px; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; font: inherit; font-size: .9rem; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ai); border-color: var(--ai); color: var(--ai-ink); }
+.chip .jp { font-family: var(--f-jp); margin-left: 4px; opacity: .75; font-size: .8rem; }
+
+input[type="search"], input[type="text"] {
+  font: inherit; width: 100%; box-sizing: border-box; padding: 10px 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+}
+:focus-visible { outline: 2px solid var(--kaki); outline-offset: 2px; }
+
+.list { display: flex; flex-direction: column; gap: 14px; padding-top: 6px; }
+.ex { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.ex-title { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-left: 2px; }
+.line { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: center; padding: 10px 12px; border-radius: 12px; }
+.line.t { background: var(--them); margin-right: 28px; }
+.line.y { background: var(--you); margin-left: 28px; }
+.line .who { grid-column: 1 / -1; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.line .txt { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.jp { font-family: var(--f-jp); }
+.line .jp { font-size: 1.2rem; line-height: 1.35; }
+.ro { color: var(--kaki); font-size: .92rem; }
+.en { color: var(--muted); font-size: .9rem; }
+.or { text-align: right; font-size: .72rem; color: var(--muted); margin: -4px 12px; letter-spacing: .06em; }
+.acts { display: flex; gap: 6px; }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card);
+  color: var(--ai); display: grid; place-items: center; cursor: pointer; padding: 0;
+}
+.icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.note { font-size: .85rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+.empty { color: var(--muted); text-align: center; padding: 30px 0; }
+
+/* Practice */
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.seg { display: flex; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 3px; gap: 3px; }
+.seg button { flex: 1; font: inherit; font-size: .9rem; border: 0; background: transparent; color: var(--muted); padding: 8px; border-radius: 9px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
+.card-face { min-height: 190px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; text-align: center; }
+.card-face .prompt-lbl { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.card-face .big-jp { font-family: var(--f-jp); font-size: 1.9rem; line-height: 1.3; text-wrap: balance; }
+.card-face .big-en { font-size: 1.35rem; text-wrap: balance; }
+.reveal { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; border-top: 1px dashed var(--line); padding-top: 14px; width: 100%; }
+.reveal .jp { font-size: 1.3rem; }
+.btn-row { display: flex; gap: 10px; }
+.btn { flex: 1; font: inherit; font-weight: 600; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--ai); color: var(--ai-ink); border-color: var(--ai); }
+.btn.good { color: var(--good); border-color: var(--good); }
+.btn.bad { color: var(--bad); border-color: var(--bad); }
+.meter { display: flex; align-items: center; gap: 10px; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meter .bar { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.meter .bar i { display: block; height: 100%; background: var(--good); width: 0; transition: width .3s; }
+.replies { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.replies .line { margin: 0; text-align: left; }
+
+/* Prices */
+.price { font-size: 3rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.price small { font-size: 1.2rem; font-weight: 500; color: var(--muted); margin-left: 4px; font-family: var(--f-jp); }
+.result { font-weight: 600; }
+.result.ok { color: var(--good); }
+.result.no { color: var(--bad); }
+.tip { font-size: .88rem; color: var(--muted); }
+.tip b { color: var(--ink); font-weight: 600; }
+
+/* Signs */
+.sign-group h2 { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 18px 0 8px; }
+.signs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.sign { font: inherit; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; cursor: pointer; color: var(--ink); display: flex; flex-direction: column; gap: 2px; }
+.sign .k { font-family: var(--f-jp-display); font-size: 1.8rem; line-height: 1.2; color: var(--ai); }
+.sign .ro { font-size: .85rem; }
+.sign .en { font-size: .85rem; }
+
+/* Tab bar */
+nav.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--card); border-top: 1px solid var(--line);
+  display: flex; justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);
+}
+nav.tabs .in { display: flex; width: 100%; max-width: 640px; }
+nav.tabs button { flex: 1; font: inherit; font-size: .72rem; background: none; border: 0; color: var(--muted); padding: 8px 0 10px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+nav.tabs button .g { font-family: var(--f-jp-display); font-size: 1.35rem; line-height: 1.2; }
+nav.tabs button[aria-current="page"] { color: var(--ai); }
+nav.tabs button[aria-current="page"] .g { color: var(--kaki); }
+
+/* Show-to-staff overlay */
+.show {
+  position: fixed; inset: 0; z-index: 20; background: var(--card); color: var(--ink);
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; text-align: center;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px));
+}
+.show .jp { font-size: clamp(2rem, 10vw, 4rem); line-height: 1.3; font-weight: 600; text-wrap: balance; }
+.show .en { font-size: 1rem; }
+.show .hint { position: absolute; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); font-size: .8rem; color: var(--muted); }
+
+.hide-ro .ro { display: none; }
+.voice-warn { font-size: .82rem; color: var(--bad); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap" id="app">
+  <header>
+    <div class="brand">
+      <h1>すみません</h1><span>Sumimasen</span>
+      <div class="spacer"></div>
+      <button class="toggle" id="t-ro" aria-pressed="true">Romaji</button>
+      <button class="toggle" id="t-slow" aria-pressed="false">Slow</button>
+    </div>
+    <div id="sub"></div>
+  </header>
+  <main id="view"></main>
+</div>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="in">
+    <button data-tab="phrases"><span class="g">話</span>Phrases</button>
+    <button data-tab="practice"><span class="g">練</span>Practice</button>
+    <button data-tab="prices"><span class="g">円</span>Prices</button>
+    <button data-tab="signs"><span class="g">字</span>Signs</button>
+  </div>
+</nav>
+
+<div class="show" id="show" hidden>
+  <div class="jp" id="show-jp"></div>
+  <div class="en" id="show-en"></div>
+  <div class="hint">Tap anywhere to close</div>
+</div>
+
+<script>
+// ---------- Data ----------
+// Each exchange is a short dialogue. 't' = they (staff) say, 'y' = you say.
+// Consecutive 'y' lines are alternative replies.
+const SCENES = [
+  { id: 'basics', name: 'Basics', jp: '基本', ex: [
+    { title: 'Getting attention', lines: [
+      ['y', 'すみません', 'sumimasen', 'Excuse me / Sorry'],
+    ], note: 'The most useful word in Japan. Use it to call staff, squeeze past people, or apologise.' },
+    { title: 'Thanks', lines: [
+      ['y', 'ありがとうございます', 'arigatō gozaimasu', 'Thank you very much'],
+      ['y', 'どうも', 'dōmo', 'Thanks (casual, with a little bow)'],
+    ] },
+    { title: 'Yes, no, no thanks', lines: [
+      ['y', 'はい', 'hai', 'Yes'],
+      ['y', 'いいえ', 'iie', 'No'],
+      ['y', '大丈夫です', 'daijōbu desu', 'I\'m fine / No thanks'],
+    ], note: '大丈夫です with a small hand wave is the polite way to decline a bag, chopsticks, a receipt…' },
+    { title: 'Please (asking for something)', lines: [
+      ['y', 'お願いします', 'onegai shimasu', 'Please / Yes please'],
+      ['y', 'これをください', 'kore o kudasai', 'This one, please (point)'],
+    ] },
+    { title: 'When you don\'t understand', lines: [
+      ['y', '日本語が分かりません', 'nihongo ga wakarimasen', 'I don\'t understand Japanese'],
+      ['y', 'もう一度お願いします', 'mō ichido onegai shimasu', 'Once more, please'],
+      ['y', 'ゆっくりお願いします', 'yukkuri onegai shimasu', 'Slowly, please'],
+    ] },
+    { title: 'Do you speak English?', lines: [
+      ['y', '英語は話せますか？', 'eigo wa hanasemasu ka?', 'Can you speak English?'],
+      ['t', '少しだけ', 'sukoshi dake', 'Just a little'],
+    ] },
+    { title: 'Toilet', lines: [
+      ['y', 'トイレはどこですか？', 'toire wa doko desu ka?', 'Where is the toilet?'],
+      ['t', 'あちらです', 'achira desu', 'It\'s over there'],
+      ['t', 'まっすぐ行って右です', 'massugu itte migi desu', 'Go straight, then right'],
+    ], note: '右 migi = right, 左 hidari = left, まっすぐ massugu = straight.' },
+    { title: 'One moment', lines: [
+      ['t', '少々お待ちください', 'shōshō omachi kudasai', 'Please wait a moment'],
+      ['y', 'はい', 'hai', 'OK'],
+    ] },
+  ]},
+  { id: 'restaurant', name: 'Restaurant', jp: 'レストラン', ex: [
+    { title: 'Walking in', lines: [
+      ['t', 'いらっしゃいませ！', 'irasshaimase!', 'Welcome!'],
+      ['y', '（nod and smile）', '', 'No reply needed'],
+    ], note: 'You\'ll hear this everywhere, often shouted by the whole kitchen. Just nod.' },
+    { title: 'How many?', lines: [
+      ['t', '何名様ですか？', 'nanmei-sama desu ka?', 'How many people?'],
+      ['y', '一人です', 'hitori desu', 'Just one'],
+      ['y', '二人です', 'futari desu', 'Two'],
+      ['y', '三人です', 'sannin desu', 'Three'],
+    ], note: 'Holding up fingers works fine too.' },
+    { title: 'Reservation?', lines: [
+      ['t', 'ご予約はされていますか？', 'go-yoyaku wa sarete imasu ka?', 'Do you have a reservation?'],
+      ['y', '予約していません', 'yoyaku shite imasen', 'No reservation'],
+      ['y', '予約しています', 'yoyaku shite imasu', 'Yes, I have a booking (then say your name)'],
+    ] },
+    { title: 'Counter seat OK?', lines: [
+      ['t', 'カウンター席でもよろしいですか？', 'kauntā-seki demo yoroshii desu ka?', 'Is the counter OK?'],
+      ['y', 'はい、大丈夫です', 'hai, daijōbu desu', 'Yes, that\'s fine'],
+    ] },
+    { title: 'English menu', lines: [
+      ['y', '英語のメニューはありますか？', 'eigo no menyū wa arimasu ka?', 'Is there an English menu?'],
+      ['t', 'はい、どうぞ', 'hai, dōzo', 'Yes, here you go'],
+      ['t', 'すみません、ないです', 'sumimasen, nai desu', 'Sorry, we don\'t'],
+    ] },
+    { title: 'Drinks first', lines: [
+      ['t', 'お飲み物はいかがですか？', 'onomimono wa ikaga desu ka?', 'Anything to drink?'],
+      ['y', '生ビールをください', 'nama bīru o kudasai', 'A draft beer, please'],
+      ['y', 'お水をください', 'omizu o kudasai', 'Water, please'],
+      ['y', 'お茶をください', 'ocha o kudasai', 'Tea, please'],
+    ] },
+    { title: 'Ready to order?', lines: [
+      ['t', 'ご注文はお決まりですか？', 'go-chūmon wa okimari desu ka?', 'Are you ready to order?'],
+      ['y', 'これをお願いします', 'kore o onegai shimasu', 'This, please (point at menu)'],
+      ['y', 'まだです', 'mada desu', 'Not yet'],
+    ] },
+    { title: 'Recommendation', lines: [
+      ['y', 'おすすめは何ですか？', 'osusume wa nan desu ka?', 'What do you recommend?'],
+      ['t', 'こちらです', 'kochira desu', 'This one'],
+    ] },
+    { title: 'Anything else?', lines: [
+      ['t', '以上でよろしいですか？', 'ijō de yoroshii desu ka?', 'Will that be all?'],
+      ['y', 'はい', 'hai', 'Yes'],
+    ] },
+    { title: 'Calling staff over', lines: [
+      ['y', 'すみません！', 'sumimasen!', 'Excuse me!'],
+      ['t', 'はい、ただいま！', 'hai, tadaima!', 'Coming right away!'],
+    ], note: 'Totally normal to call out. Many tables have a call button instead.' },
+    { title: 'Refill', lines: [
+      ['y', 'おかわりお願いします', 'okawari onegai shimasu', 'Another one / A refill, please'],
+    ] },
+    { title: 'Dietary', lines: [
+      ['y', '肉が食べられません', 'niku ga taberaremasen', 'I can\'t eat meat'],
+      ['y', '卵アレルギーがあります', 'tamago arerugī ga arimasu', 'I\'m allergic to eggs'],
+      ['y', 'ナッツアレルギーがあります', 'nattsu arerugī ga arimasu', 'I\'m allergic to nuts'],
+    ], note: 'Use the Show button so staff can read it.' },
+    { title: 'Eating', lines: [
+      ['y', 'いただきます', 'itadakimasu', 'Said before eating'],
+      ['y', 'おいしいです！', 'oishii desu!', 'It\'s delicious!'],
+    ] },
+    { title: 'The bill', lines: [
+      ['y', 'お会計お願いします', 'okaikei onegai shimasu', 'The bill, please'],
+      ['t', 'レジでお願いします', 'reji de onegai shimasu', 'Please pay at the register'],
+    ], note: 'Making an X with your index fingers also means "bill please". Usually you pay at the front, not at the table. No tipping.' },
+    { title: 'Together or separate?', lines: [
+      ['t', 'お会計はご一緒ですか？', 'okaikei wa go-issho desu ka?', 'Paying together?'],
+      ['y', '一緒で', 'issho de', 'Together'],
+      ['y', '別々で', 'betsubetsu de', 'Separately'],
+    ] },
+    { title: 'Leaving', lines: [
+      ['y', 'ごちそうさまでした', 'gochisōsama deshita', 'Thank you for the meal'],
+      ['t', 'ありがとうございました！', 'arigatō gozaimashita!', 'Thank you!'],
+    ] },
+  ]},
+  { id: 'konbini', name: 'Konbini', jp: 'コンビニ', ex: [
+    { title: 'Bag?', lines: [
+      ['t', 'レジ袋はご利用ですか？', 'reji-bukuro wa go-riyō desu ka?', 'Do you need a bag?'],
+      ['y', 'お願いします', 'onegai shimasu', 'Yes please'],
+      ['y', '大丈夫です', 'daijōbu desu', 'No thanks'],
+    ], note: 'Bags cost a few yen. You\'ll also hear 袋はお付けしますか？ (fukuro wa otsuke shimasu ka).' },
+    { title: 'Heat it up?', lines: [
+      ['t', '温めますか？', 'atatamemasu ka?', 'Shall I heat it up?'],
+      ['y', 'はい、お願いします', 'hai, onegai shimasu', 'Yes please'],
+      ['y', '大丈夫です', 'daijōbu desu', 'No thanks'],
+    ], note: 'Asked for bento, onigiri and noodles.' },
+    { title: 'Chopsticks?', lines: [
+      ['t', 'お箸はお付けしますか？', 'ohashi wa otsuke shimasu ka?', 'Would you like chopsticks?'],
+      ['y', 'お願いします', 'onegai shimasu', 'Yes please'],
+      ['y', '大丈夫です', 'daijōbu desu', 'No thanks'],
+    ], note: 'Swap in スプーン supūn (spoon) or フォーク fōku (fork).' },
+    { title: 'Point card?', lines: [
+      ['t', 'ポイントカードはお持ちですか？', 'pointo kādo wa omochi desu ka?', 'Do you have a point card?'],
+      ['y', 'ないです', 'nai desu', 'No, I don\'t'],
+    ], note: 'Asked at almost every till. A head shake works too.' },
+    { title: 'How are you paying?', lines: [
+      ['t', 'お支払い方法は？', 'oshiharai hōhō wa?', 'How will you pay?'],
+      ['y', 'カードで', 'kādo de', 'By card'],
+      ['y', '現金で', 'genkin de', 'Cash'],
+      ['y', 'Suicaで', 'suika de', 'With Suica (IC card)'],
+    ] },
+    { title: 'The total', lines: [
+      ['t', '六百八十円になります', 'roppyaku hachijū-en ni narimasu', 'That will be ¥680'],
+      ['y', '（pay）', '', 'Practise hearing totals in the Prices tab'],
+    ] },
+    { title: 'Handing over cash', lines: [
+      ['t', '千円お預かりします', 'sen-en oazukari shimasu', 'Taking ¥1,000 from you'],
+      ['t', '三百二十円のお返しです', 'sanbyaku nijū-en no okaeshi desu', 'Here\'s ¥320 change'],
+    ], note: 'Put cash on the little tray rather than in their hand.' },
+    { title: 'Buying alcohol', lines: [
+      ['t', '年齢確認ボタンを押してください', 'nenrei kakunin botan o oshite kudasai', 'Please press the age-confirmation button'],
+      ['y', '（tap the screen）', '', 'Tap はい on the till screen'],
+    ] },
+    { title: 'Receipt?', lines: [
+      ['t', 'レシートはご利用ですか？', 'reshīto wa go-riyō desu ka?', 'Do you want the receipt?'],
+      ['y', '大丈夫です', 'daijōbu desu', 'No thanks'],
+    ] },
+  ]},
+  { id: 'shopping', name: 'Shopping', jp: '買い物', ex: [
+    { title: 'Browsing', lines: [
+      ['t', '何かお探しですか？', 'nanika osagashi desu ka?', 'Looking for something?'],
+      ['y', '見ているだけです', 'mite iru dake desu', 'Just looking'],
+    ] },
+    { title: 'How much?', lines: [
+      ['y', 'これはいくらですか？', 'kore wa ikura desu ka?', 'How much is this?'],
+      ['t', '三千円です', 'sanzen-en desu', 'It\'s ¥3,000'],
+    ] },
+    { title: 'Do you have…?', lines: [
+      ['y', 'これはありますか？', 'kore wa arimasu ka?', 'Do you have this? (show a photo)'],
+      ['t', '少々お待ちください', 'shōshō omachi kudasai', 'One moment please'],
+      ['t', '売り切れです', 'urikire desu', 'It\'s sold out'],
+    ] },
+    { title: 'Other sizes', lines: [
+      ['y', '他のサイズはありますか？', 'hoka no saizu wa arimasu ka?', 'Do you have other sizes?'],
+      ['y', '大きいのはありますか？', 'ōkii no wa arimasu ka?', 'A bigger one?'],
+      ['y', '小さいのはありますか？', 'chiisai no wa arimasu ka?', 'A smaller one?'],
+    ] },
+    { title: 'Trying on', lines: [
+      ['y', '試着してもいいですか？', 'shichaku shite mo ii desu ka?', 'May I try it on?'],
+      ['t', 'どうぞ', 'dōzo', 'Go ahead'],
+    ] },
+    { title: 'Deciding', lines: [
+      ['y', 'これにします', 'kore ni shimasu', 'I\'ll take this'],
+      ['y', 'ちょっと考えます', 'chotto kangaemasu', 'I\'ll think about it'],
+    ] },
+    { title: 'Card OK?', lines: [
+      ['y', 'カードは使えますか？', 'kādo wa tsukaemasu ka?', 'Can I use a card?'],
+      ['t', 'はい、使えます', 'hai, tsukaemasu', 'Yes, you can'],
+      ['t', '現金のみです', 'genkin nomi desu', 'Cash only'],
+    ] },
+    { title: 'Tax free', lines: [
+      ['y', '免税できますか？', 'menzei dekimasu ka?', 'Can I buy this tax-free?'],
+      ['t', 'パスポートをお願いします', 'pasupōto o onegai shimasu', 'Your passport, please'],
+    ], note: 'Look for the 免税 / Tax-Free sign. Usually needs ¥5,000+ in one shop on one day.' },
+    { title: 'Gift wrap', lines: [
+      ['t', 'プレゼント用ですか？', 'purezento-yō desu ka?', 'Is it a gift?'],
+      ['y', 'はい、お願いします', 'hai, onegai shimasu', 'Yes, please wrap it'],
+      ['y', 'いいえ、自分用です', 'iie, jibun-yō desu', 'No, it\'s for me'],
+    ] },
+  ]},
+];
+
+const SIGNS = [
+  { group: 'Doors & places', items: [
+    ['入口', 'iriguchi', 'Entrance'], ['出口', 'deguchi', 'Exit'], ['押', 'osu', 'Push'], ['引', 'hiku', 'Pull'],
+    ['お手洗い', 'otearai', 'Toilet'], ['男', 'otoko', 'Men'], ['女', 'onna', 'Women'], ['非常口', 'hijōguchi', 'Emergency exit'],
+    ['駅', 'eki', 'Station'], ['禁煙', 'kin\'en', 'No smoking'],
+  ]},
+  { group: 'Open or closed', items: [
+    ['営業中', 'eigyō-chū', 'Open'], ['準備中', 'junbi-chū', 'Closed (preparing)'], ['定休日', 'teikyūbi', 'Regular day off'],
+    ['満席', 'manseki', 'Full, no seats'],
+  ]},
+  { group: 'Money', items: [
+    ['円', 'en', 'Yen'], ['税込', 'zeikomi', 'Tax included'], ['税抜', 'zeinuki', 'Before tax'], ['現金のみ', 'genkin nomi', 'Cash only'],
+    ['会計', 'kaikei', 'Checkout / bill'], ['割引', 'waribiki', 'Discount'], ['半額', 'hangaku', 'Half price'], ['無料', 'muryō', 'Free'],
+    ['免税', 'menzei', 'Tax-free'], ['食券', 'shokken', 'Meal ticket (buy at machine)'],
+  ]},
+  { group: 'On the menu', items: [
+    ['水', 'mizu', 'Water'], ['肉', 'niku', 'Meat'], ['魚', 'sakana', 'Fish'], ['牛', 'gyū', 'Beef'], ['豚', 'buta', 'Pork'],
+    ['鶏', 'tori', 'Chicken'], ['卵', 'tamago', 'Egg'], ['辛', 'karai', 'Spicy'], ['温', 'atatakai', 'Hot / warm'], ['冷', 'tsumetai', 'Cold'],
+    ['大盛', 'ōmori', 'Large serving'], ['並', 'nami', 'Regular size'], ['店内', 'tennai', 'Eat in'], ['持ち帰り', 'mochikaeri', 'Takeaway'],
+    ['お茶', 'ocha', 'Tea'], ['酒', 'sake', 'Alcohol / sake'],
+  ]},
+];
+
+// ---------- Storage (convenience only) ----------
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('sumi:' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('sumi:' + k, JSON.stringify(v)); } catch {} },
+};
+
+// ---------- Speech ----------
+let jaVoice = null;
+function pickVoice() {
+  try {
+    const vs = speechSynthesis.getVoices();
+    jaVoice = vs.find(v => v.lang === 'ja-JP' && /kyoko|o-ren|google/i.test(v.name)) || vs.find(v => /^ja/i.test(v.lang)) || null;
+  } catch {}
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  const clean = text.replace(/（.*?）/g, '').trim();
+  if (!clean) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'ja-JP';
+    if (jaVoice) u.voice = jaVoice;
+    u.rate = state.slow ? 0.6 : 0.95;
+    speechSynthesis.speak(u);
+  } catch {}
+}
+function voiceNote() {
+  if (!('speechSynthesis' in window)) return '<p class="voice-warn">This browser can\'t play audio. Readings still work.</p>';
+  if (!jaVoice && speechSynthesis.getVoices().length) return '<p class="voice-warn">No Japanese voice found. On iPhone: Settings → Accessibility → Spoken Content → Voices → Japanese.</p>';
+  return '';
+}
+
+// ---------- Numbers → Japanese yen ----------
+const K1 = ['', 'いち', 'に', 'さん', 'よん', 'ご', 'ろく', 'なな', 'はち', 'きゅう'];
+const R1 = ['', 'ichi', 'ni', 'san', 'yon', 'go', 'roku', 'nana', 'hachi', 'kyū'];
+const K100 = ['', 'ひゃく', 'にひゃく', 'さんびゃく', 'よんひゃく', 'ごひゃく', 'ろっぴゃく', 'ななひゃく', 'はっぴゃく', 'きゅうひゃく'];
+const R100 = ['', 'hyaku', 'nihyaku', 'sanbyaku', 'yonhyaku', 'gohyaku', 'roppyaku', 'nanahyaku', 'happyaku', 'kyūhyaku'];
+const K1000 = ['', 'せん', 'にせん', 'さんぜん', 'よんせん', 'ごせん', 'ろくせん', 'ななせん', 'はっせん', 'きゅうせん'];
+const R1000 = ['', 'sen', 'nisen', 'sanzen', 'yonsen', 'gosen', 'rokusen', 'nanasen', 'hassen', 'kyūsen'];
+function under10k(n, yen) {
+  const th = Math.floor(n / 1000), hu = Math.floor(n / 100) % 10, te = Math.floor(n / 10) % 10, on = n % 10;
+  const k = [], r = [];
+  if (th) { k.push(K1000[th]); r.push(R1000[th]); }
+  if (hu) { k.push(K100[hu]); r.push(R100[hu]); }
+  if (te) { k.push((te > 1 ? K1[te] : '') + 'じゅう'); r.push((te > 1 ? R1[te] : '') + 'jū'); }
+  if (on) {
+    if (yen && on === 4) { k.push('よ'); r.push('yo'); }   // 4円 is "yo-en"
+    else { k.push(K1[on]); r.push(R1[on]); }
+  }
+  return { k, r };
+}
+function yenReading(n) {
+  const man = Math.floor(n / 10000), rest = n % 10000;
+  let k = '', r = [];
+  if (man) { const m = under10k(man, false); k += m.k.join('') + 'まん'; r.push(m.r.join('') + 'man'); }
+  if (rest) { const x = under10k(rest, true); k += x.k.join(''); r.push(...x.r); }
+  return { kana: k + 'えん', romaji: r.join(' ') + ' en' };
+}
+function randInt(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function randPrice() {
+  const r = Math.random();
+  let n = r < 0.45 ? randInt(98, 990) : r < 0.82 ? randInt(1000, 4980) : randInt(5000, 32000);
+  const s = Math.random();
+  if (s < 0.6) n = Math.round(n / 10) * 10;
+  else if (s < 0.8 && n < 10000) n = Math.floor(n / 100) * 100 + 98;
+  return Math.max(n, 10);
+}
+const fmt = n => n.toLocaleString('en-US');
+
+// ---------- App state ----------
+const state = {
+  tab: store.get('tab', 'phrases'),
+  scene: store.get('scene', 'restaurant'),
+  query: '',
+  romaji: store.get('romaji', true),
+  slow: store.get('slow', false),
+  pMode: store.get('pMode', 'hear'),    // hear | say
+  pScene: store.get('pScene', 'all'),
+  boxes: store.get('boxes', {}),
+  card: null, revealed: false, lastId: null,
+  priceMode: store.get('priceMode', 'read'), price: randPrice(), priceRevealed: false, priceResult: null,
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const ICON_SHOW = '<svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>';
+
+function lineHTML(l, withActs = true) {
+  const [w, jp, ro, en] = l;
+  const said = !jp.startsWith('（');
+  return `<div class="line ${w}">
+    <div class="who">${w === 't' ? 'They say' : 'You say'}</div>
+    <div class="txt"><span class="jp">${esc(jp)}</span>${ro ? `<span class="ro">${esc(ro)}</span>` : ''}<span class="en">${esc(en)}</span></div>
+    ${withActs && said ? `<div class="acts">
+      <button class="icon-btn" data-speak="${esc(jp)}" aria-label="Play audio">${ICON_PLAY}</button>
+      ${w === 'y' ? `<button class="icon-btn" data-show="${esc(jp)}" data-en="${esc(en)}" aria-label="Show full screen">${ICON_SHOW}</button>` : ''}
+    </div>` : ''}
+  </div>`;
+}
+
+function exHTML(ex) {
+  let out = '', prev = null;
+  for (const l of ex.lines) {
+    if (prev === 'y' && l[0] === 'y') out += '<div class="or">or</div>';
+    else if (prev === 't' && l[0] === 't' && ex.lines[0][0] === 'y') out += '<div class="or">or</div>';
+    out += lineHTML(l);
+    prev = l[0];
+  }
+  return `<article class="ex"><div class="ex-title">${esc(ex.title)}</div>${out}${ex.note ? `<div class="note">${esc(ex.note)}</div>` : ''}</article>`;
+}
+
+// ---------- Views ----------
+function renderPhrases() {
+  const q = state.query.trim().toLowerCase();
+  $('#sub').innerHTML = `
+    <div class="chips" role="group" aria-label="Scene">${SCENES.map(s =>
+      `<button class="chip" data-scene="${s.id}" aria-pressed="${!q && s.id === state.scene}">${s.name}<span class="jp">${s.jp}</span></button>`).join('')}</div>
+    <input type="search" id="q" placeholder="Search all phrases (e.g. bag, bill, toilet)" value="${esc(state.query)}" autocomplete="off">`;
+  let exs;
+  if (q) {
+    exs = SCENES.flatMap(s => s.ex).filter(ex =>
+      (ex.title + ' ' + (ex.note || '') + ' ' + ex.lines.map(l => l.join(' ')).join(' ')).toLowerCase().includes(q));
+  } else {
+    exs = SCENES.find(s => s.id === state.scene).ex;
+  }
+  $('#view').innerHTML = `<div class="list">${exs.length ? exs.map(exHTML).join('') : '<p class="empty">No phrases match that. Try a simpler word.</p>'}</div>`;
+  const qi = $('#q');
+  qi.addEventListener('input', e => {
+    state.query = e.target.value;
+    const pos = e.target.selectionStart;
+    renderPhrases();
+    const n = $('#q'); n.focus(); try { n.setSelectionRange(pos, pos); } catch {}
+  });
+}
+
+// Practice cards: "hear" = recognise staff lines, "say" = produce your lines
+function buildCards() {
+  const cards = [];
+  for (const s of SCENES) {
+    if (state.pScene !== 'all' && s.id !== state.pScene) continue;
+    s.ex.forEach((ex, ei) => {
+      ex.lines.forEach((l, li) => {
+        if (l[1].startsWith('（')) return;
+        if (state.pMode === 'hear' && l[0] === 't') {
+          const replies = ex.lines.slice(li + 1).filter(x => x[0] === 'y');
+          cards.push({ id: `h:${s.id}:${ei}:${li}`, line: l, replies, title: ex.title });
+        }
+        if (state.pMode === 'say' && l[0] === 'y') {
+          cards.push({ id: `s:${s.id}:${ei}:${li}`, line: l, title: ex.title });
+        }
+      });
+    });
+  }
+  return cards;
+}
+function nextCard() {
+  const cards = buildCards();
+  if (!cards.length) { state.card = null; return; }
+  const pool = cards.length > 1 ? cards.filter(c => c.id !== state.lastId) : cards;
+  const weights = pool.map(c => 1 / Math.pow(2.5, state.boxes[c.id] || 0));
+  let r = Math.random() * weights.reduce((a, b) => a + b, 0);
+  let pick = pool[0];
+  for (let i = 0; i < pool.length; i++) { r -= weights[i]; if (r <= 0) { pick = pool[i]; break; } }
+  state.card = pick; state.revealed = false; state.lastId = pick.id;
+}
+function renderPractice() {
+  $('#sub').innerHTML = `
+    <div class="chips" role="group" aria-label="Scene">
+      <button class="chip" data-pscene="all" aria-pressed="${state.pScene === 'all'}">Everything</button>
+      ${SCENES.map(s => `<button class="chip" data-pscene="${s.id}" aria-pressed="${state.pScene === s.id}">${s.name}</button>`).join('')}
+    </div>`;
+  if (!state.card || !buildCards().some(c => c.id === state.card.id)) nextCard();
+  const cards = buildCards();
+  const known = cards.filter(c => (state.boxes[c.id] || 0) >= 2).length;
+  const c = state.card;
+  let face = '<p class="empty">No cards here.</p>';
+  if (c) {
+    const [, jp, ro, en] = c.line;
+    if (state.pMode === 'hear') {
+      face = `<div class="card-face">
+        <div class="prompt-lbl">Staff says · ${esc(c.title)}</div>
+        <div class="big-jp">${esc(jp)}</div>
+        <button class="icon-btn" data-speak="${esc(jp)}" aria-label="Play audio">${ICON_PLAY}</button>
+        ${state.revealed ? `<div class="reveal">
+          <span class="ro">${esc(ro)}</span><span class="big-en">${esc(en)}</span>
+          ${c.replies.length ? `<div class="prompt-lbl" style="margin-top:8px">You can reply</div><div class="replies">${c.replies.map(r => lineHTML(r, true)).join('')}</div>` : ''}
+        </div>` : ''}
+      </div>`;
+    } else {
+      face = `<div class="card-face">
+        <div class="prompt-lbl">How do you say · ${esc(c.title)}</div>
+        <div class="big-en">${esc(en)}</div>
+        ${state.revealed ? `<div class="reveal">
+          <span class="jp">${esc(jp)}</span><span class="ro">${esc(ro)}</span>
+          <button class="icon-btn" data-speak="${esc(jp)}" aria-label="Play audio">${ICON_PLAY}</button>
+        </div>` : ''}
+      </div>`;
+    }
+  }
+  $('#view').innerHTML = `<div class="panel">
+    <div class="seg" role="group" aria-label="Practice mode">
+      <button data-pmode="hear" aria-pressed="${state.pMode === 'hear'}">Understand staff</button>
+      <button data-pmode="say" aria-pressed="${state.pMode === 'say'}">Say it yourself</button>
+    </div>
+    ${face}
+    ${c ? (state.revealed
+      ? `<div class="btn-row"><button class="btn bad" data-grade="0">Again</button><button class="btn good" data-grade="1">Got it</button></div>`
+      : `<button class="btn primary" data-reveal>Show answer</button>`) : ''}
+    <div class="meter"><span>${known} / ${cards.length} learned</span><div class="bar"><i style="width:${cards.length ? (known / cards.length * 100) : 0}%"></i></div></div>
+    ${voiceNote()}
+  </div>`;
+  if (c && state.pMode === 'hear' && !state.revealed && state.autoplay) { state.autoplay = false; speak(c.line[1]); }
+}
+
+function renderPrices() {
+  $('#sub').innerHTML = '';
+  const n = state.price, rd = yenReading(n);
+  let body;
+  if (state.priceMode === 'read') {
+    body = `<div class="card-face">
+      <div class="prompt-lbl">Say this price out loud</div>
+      <div class="price">¥${fmt(n)}<small>${fmt(n)}円</small></div>
+      ${state.priceRevealed ? `<div class="reveal">
+        <span class="jp">${rd.kana}</span><span class="ro">${rd.romaji}</span>
+        <button class="icon-btn" data-speak="${n}円" aria-label="Play audio">${ICON_PLAY}</button>
+      </div>` : ''}
+    </div>
+    ${state.priceRevealed ? '<button class="btn primary" data-newprice>Next price</button>' : '<button class="btn primary" data-preveal>Show reading</button>'}`;
+  } else {
+    body = `<div class="card-face">
+      <div class="prompt-lbl">Listen, then type the total</div>
+      <button class="btn" data-speak="${n}円" style="flex:none;padding:14px 28px">${ICON_PLAY.replace('<svg', '<svg style="width:22px;height:22px;vertical-align:-5px;fill:none;stroke:currentColor;stroke-width:2"')} Play total</button>
+      <form id="pform" style="width:100%;display:flex;gap:8px">
+        <input type="text" id="pguess" inputmode="numeric" placeholder="e.g. 1280" autocomplete="off" aria-label="Your answer in yen">
+        <button class="btn primary" style="flex:none;padding:10px 18px">Check</button>
+      </form>
+      ${state.priceResult ? `<div class="reveal">
+        <span class="result ${state.priceResult === 'ok' ? 'ok' : 'no'}">${state.priceResult === 'ok' ? 'Correct' : 'Not quite'} · ¥${fmt(n)}</span>
+        <span class="jp">${rd.kana}</span><span class="ro">${rd.romaji}</span>
+      </div>` : ''}
+    </div>
+    ${state.priceResult ? '<button class="btn primary" data-newprice>Next price</button>' : ''}`;
+  }
+  $('#view').innerHTML = `<div class="panel">
+    <div class="seg" role="group" aria-label="Price mode">
+      <button data-prmode="read" aria-pressed="${state.priceMode === 'read'}">Read it</button>
+      <button data-prmode="listen" aria-pressed="${state.priceMode === 'listen'}">Hear it</button>
+    </div>
+    ${body}
+    ${voiceNote()}
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <p class="tip" style="margin:0">Japanese counts in blocks of 10,000 (<b>万 man</b>), so ¥15,000 is <b>ichi-man go-sen</b>, literally "one man, five thousand".</p>
+    <p class="tip" style="margin:0">Watch the sound changes: <b>sanbyaku</b> 300, <b>roppyaku</b> 600, <b>happyaku</b> 800, <b>sanzen</b> 3,000, <b>hassen</b> 8,000. One hundred is just <b>hyaku</b>, one thousand just <b>sen</b>.</p>
+    <p class="tip" style="margin:0">Can't follow? Staff will happily show you the till screen, or say <b>書いてください</b> (kaite kudasai, "please write it").</p>
+  </div>`;
+  const f = $('#pform');
+  if (f) f.addEventListener('submit', e => {
+    e.preventDefault();
+    const g = parseInt($('#pguess').value.replace(/[^\d]/g, ''), 10);
+    state.priceResult = g === state.price ? 'ok' : 'no';
+    render();
+  });
+}
+
+function renderSigns() {
+  $('#sub').innerHTML = '';
+  $('#view').innerHTML = SIGNS.map(g => `<section class="sign-group"><h2>${esc(g.group)}</h2><div class="signs">${
+    g.items.map(([k, ro, en]) => `<button class="sign" data-speak="${esc(k)}"><span class="k">${esc(k)}</span><span class="ro">${esc(ro)}</span><span class="en">${esc(en)}</span></button>`).join('')
+  }</div></section>`).join('') + `<p class="tip" style="margin-top:18px">Tap a sign to hear it.</p>`;
+}
+
+function render() {
+  document.getElementById('app').classList.toggle('hide-ro', !state.romaji);
+  $('#t-ro').setAttribute('aria-pressed', state.romaji);
+  $('#t-slow').setAttribute('aria-pressed', state.slow);
+  document.querySelectorAll('nav.tabs button').forEach(b => b.toggleAttribute('aria-current', false) || (b.dataset.tab === state.tab && b.setAttribute('aria-current', 'page')));
+  ({ phrases: renderPhrases, practice: renderPractice, prices: renderPrices, signs: renderSigns })[state.tab]();
+}
+
+// ---------- Events ----------
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, [data-speak]');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.speak !== undefined) { speak(d.speak); return; }
+  if (d.show) {
+    $('#show-jp').textContent = d.show; $('#show-en').textContent = d.en || '';
+    $('#show').hidden = false; return;
+  }
+  if (d.tab) { state.tab = d.tab; store.set('tab', d.tab); window.scrollTo(0, 0); render(); return; }
+  if (d.scene) { state.scene = d.scene; state.query = ''; store.set('scene', d.scene); window.scrollTo(0, 0); render(); return; }
+  if (d.pscene) { state.pScene = d.pscene; store.set('pScene', d.pscene); state.card = null; render(); return; }
+  if (d.pmode) { state.pMode = d.pmode; store.set('pMode', d.pmode); state.card = null; render(); return; }
+  if (d.reveal !== undefined) { state.revealed = true; render(); return; }
+  if (d.grade !== undefined) {
+    const id = state.card.id, b = state.boxes[id] || 0;
+    state.boxes[id] = d.grade === '1' ? Math.min(b + 1, 5) : 0;
+    store.set('boxes', state.boxes);
+    nextCard(); state.autoplay = true; render(); return;
+  }
+  if (d.prmode) { state.priceMode = d.prmode; store.set('priceMode', d.prmode); state.priceResult = null; state.priceRevealed = false; render(); return; }
+  if (d.preveal !== undefined) { state.priceRevealed = true; render(); return; }
+  if (d.newprice !== undefined) {
+    state.price = randPrice(); state.priceRevealed = false; state.priceResult = null; render();
+    if (state.priceMode === 'listen') { speak(state.price + '円'); const g = $('#pguess'); if (g) g.focus(); }
+    return;
+  }
+});
+$('#show').addEventListener('click', () => { $('#show').hidden = true; });
+$('#t-ro').addEventListener('click', () => { state.romaji = !state.romaji; store.set('romaji', state.romaji); render(); });
+$('#t-slow').addEventListener('click', () => { state.slow = !state.slow; store.set('slow', state.slow); render(); });
+
+render();
+</script>

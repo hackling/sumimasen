@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sumimasen</title>
+<meta name="description" content="Pocket Japanese for restaurants, konbini and shops, with flashcards. Works offline.">
+<meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10151D" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Sumimasen">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap" id="app">
+  <header>
+    <div class="brand">
+      <h1>すみません</h1><span>Sumimasen</span>
+      <div class="spacer"></div>
+      <button class="toggle" id="t-ro" aria-pressed="true">Romaji</button>
+      <button class="toggle" id="t-slow" aria-pressed="false">Slow</button>
+    </div>
+    <div id="sub"></div>
+  </header>
+  <main id="view"></main>
+</div>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="in">
+    <button data-tab="phrases"><span class="g">話</span>Phrases</button>
+    <button data-tab="study"><span class="g">学</span>Study</button>
+    <button data-tab="prices"><span class="g">円</span>Prices</button>
+    <button data-tab="signs"><span class="g">字</span>Signs</button>
+  </div>
+</nav>
+
+<div class="show" id="show" hidden>
+  <div class="jp" id="show-jp"></div>
+  <div class="en" id="show-en"></div>
+  <div class="hint">Tap anywhere to close</div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

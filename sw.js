@@ -1,7 +1,7 @@
 // Precache everything on install, then serve from cache and refresh it in the background.
-const CACHE = 'sumimasen-v1';
+const CACHE = 'sumimasen-v2';
 const ASSETS = [
-  './', 'index.html', 'app.css', 'app.js', 'data.js', 'manifest.webmanifest',
+  './', 'index.html', 'app.css', 'app.js', 'data.js', 'words.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
 ];
 

@@ -109,6 +109,32 @@ const SCENES = [
       ['y', 'ごちそうさまでした', 'gochisōsama deshita', 'Thank you for the meal'],
       ['t', 'ありがとうございました！', 'arigatō gozaimashita!', 'Thank you!'],
     ] },
+    { title: 'Asking for a table', lines: [
+      ['y', '二人です、空いていますか？', 'futari desu, aite imasu ka?', 'Two of us. Any free seats?'],
+      ['t', '少々お待ちください', 'shōshō omachi kudasai', 'One moment please'],
+      ['t', '満席です', 'manseki desu', 'Sorry, we\'re full'],
+    ] },
+    { title: 'Ordering first', lines: [
+      ['y', 'すみません、注文お願いします', 'sumimasen, chūmon onegai shimasu', 'Excuse me, we\'d like to order'],
+      ['t', 'はい、どうぞ', 'hai, dōzo', 'Yes, go ahead'],
+    ] },
+    { title: 'Without something', lines: [
+      ['y', '玉ねぎ抜きでお願いします', 'tamanegi nuki de onegai shimasu', 'Without onion, please'],
+      ['t', 'かしこまりました', 'kashikomarimashita', 'Certainly'],
+    ], note: 'Swap 玉ねぎ for anything: わさび抜き (no wasabi), 氷抜き (no ice). Try it in the Build tab.' },
+    { title: 'Not spicy', lines: [
+      ['y', '辛くしないでください', 'karaku shinaide kudasai', 'Please don\'t make it spicy'],
+      ['t', 'かしこまりました', 'kashikomarimashita', 'Certainly'],
+    ] },
+    { title: 'Takeaway', lines: [
+      ['y', '持ち帰りでお願いします', 'mochikaeri de onegai shimasu', 'To take away, please'],
+      ['t', 'かしこまりました', 'kashikomarimashita', 'Certainly'],
+    ] },
+    { title: 'Paying by card', lines: [
+      ['y', 'カードで払えますか？', 'kādo de haraemasu ka?', 'Can I pay by card?'],
+      ['t', 'はい、大丈夫です', 'hai, daijōbu desu', 'Yes, that\'s fine'],
+      ['t', '現金のみです', 'genkin nomi desu', 'Cash only'],
+    ] },
   ]},
   { id: 'konbini', name: 'Konbini', jp: 'コンビニ', ex: [
     { title: 'Bag?', lines: [
@@ -151,6 +177,27 @@ const SCENES = [
     { title: 'Receipt?', lines: [
       ['t', 'レシートはご利用ですか？', 'reshīto wa go-riyō desu ka?', 'Do you want the receipt?'],
       ['y', '大丈夫です', 'daijōbu desu', 'No thanks'],
+    ] },
+    { title: 'Ask them to heat it', lines: [
+      ['y', '温めてください', 'atatamete kudasai', 'Please heat it up'],
+      ['t', 'かしこまりました', 'kashikomarimashita', 'Certainly'],
+    ], note: 'Handy when they forget to ask. 温めて = heat (it), ください = please.' },
+    { title: 'Ask for chopsticks', lines: [
+      ['y', 'お箸をください', 'ohashi o kudasai', 'Chopsticks, please'],
+      ['y', 'お箸を二つください', 'ohashi o futatsu kudasai', 'Two pairs of chopsticks, please'],
+      ['t', 'はい、どうぞ', 'hai, dōzo', 'Here you go'],
+    ] },
+    { title: 'Ask for a bag', lines: [
+      ['y', '袋をください', 'fukuro o kudasai', 'A bag, please'],
+      ['t', '三円です', 'san-en desu', 'That\'s ¥3'],
+    ] },
+    { title: 'Ask for the receipt', lines: [
+      ['y', 'レシートをください', 'reshīto o kudasai', 'The receipt, please'],
+    ] },
+    { title: 'Say how you\'ll pay', lines: [
+      ['y', 'カードでお願いします', 'kādo de onegai shimasu', 'By card, please'],
+      ['t', 'こちらに差し込んでください', 'kochira ni sashikonde kudasai', 'Please insert it here'],
+      ['t', 'タッチしてください', 'tatchi shite kudasai', 'Please tap it'],
     ] },
   ]},
   { id: 'shopping', name: 'Shopping', jp: '買い物', ex: [
@@ -195,6 +242,115 @@ const SCENES = [
       ['y', 'いいえ、自分用です', 'iie, jibun-yō desu', 'No, it\'s for me'],
     ] },
   ]},
+  { id: 'cards', name: 'Card shop', jp: 'カード', ex: [
+    { title: 'What are you after?', lines: [
+      ['t', '何のカードをお探しですか？', 'nan no kādo o osagashi desu ka?', 'What cards are you looking for?'],
+      ['y', 'マジックです', 'majikku desu', 'Magic: The Gathering'],
+      ['y', 'ポケモンカードです', 'pokemon kādo desu', 'Pokémon cards'],
+      ['y', '遊戯王です', 'yūgiō desu', 'Yu-Gi-Oh!'],
+      ['y', 'ワンピースカードです', 'wanpīsu kādo desu', 'One Piece cards'],
+    ], note: 'Pokémon cards are often called ポケカ (pokeka), trading cards in general トレカ (toreka).' },
+    { title: 'Do you have this card?', lines: [
+      ['y', 'このカードはありますか？', 'kono kādo wa arimasu ka?', 'Do you have this card? (show a photo)'],
+      ['t', '在庫を確認します', 'zaiko o kakunin shimasu', 'I\'ll check our stock'],
+      ['t', '在庫切れです', 'zaiko-gire desu', 'It\'s out of stock'],
+    ] },
+    { title: 'From the showcase', lines: [
+      ['y', 'これを見せてください', 'kore o misete kudasai', 'Can I see this one, please?'],
+      ['t', 'はい、どうぞ', 'hai, dōzo', 'Here you go'],
+    ], note: 'Singles are usually in locked cases. Point at the card and staff will take it out.' },
+    { title: 'Which language?', lines: [
+      ['y', '英語版はありますか？', 'eigo-ban wa arimasu ka?', 'Do you have the English version?'],
+      ['y', 'これは日本語版ですか？', 'kore wa nihongo-ban desu ka?', 'Is this the Japanese version?'],
+      ['t', '日本語版のみです', 'nihongo-ban nomi desu', 'Japanese version only'],
+    ] },
+    { title: 'Condition', lines: [
+      ['y', '状態はどうですか？', 'jōtai wa dō desu ka?', 'What condition is it in?'],
+      ['t', '美品です', 'bihin desu', 'It\'s near mint'],
+      ['t', '少し傷があります', 'sukoshi kizu ga arimasu', 'It has some slight damage'],
+    ], note: 'Price tags often say 美品 (near mint), 傷あり (damaged) or プレイ用 (played).' },
+    { title: 'Foils', lines: [
+      ['y', 'フォイルはありますか？', 'foiru wa arimasu ka?', 'Do you have it in foil?'],
+    ] },
+    { title: 'Sealed product', lines: [
+      ['y', 'ボックスはありますか？', 'bokkusu wa arimasu ka?', 'Do you have booster boxes?'],
+      ['t', 'お一人様一点までです', 'ohitori-sama itten made desu', 'Limit one per person'],
+      ['t', '売り切れです', 'urikire desu', 'Sold out'],
+    ] },
+    { title: 'Is it sealed?', lines: [
+      ['y', '未開封ですか？', 'mikaifū desu ka?', 'Is it sealed?'],
+      ['t', 'はい、未開封です', 'hai, mikaifū desu', 'Yes, it\'s sealed'],
+    ] },
+    { title: 'Selling your cards', lines: [
+      ['y', '買取をお願いします', 'kaitori o onegai shimasu', 'I\'d like to sell some cards'],
+      ['t', '身分証明書はありますか？', 'mibun shōmeisho wa arimasu ka?', 'Do you have ID?'],
+      ['y', 'パスポートでいいですか？', 'pasupōto de ii desu ka?', 'Is my passport OK?'],
+    ], note: 'Shops must check ID to buy from you. Some won\'t buy from tourists at all, so ask before queueing.' },
+    { title: 'Sleeves and supplies', lines: [
+      ['y', 'スリーブはどこですか？', 'surību wa doko desu ka?', 'Where are the sleeves?'],
+      ['t', '二階です', 'nikai desu', 'Second floor'],
+    ] },
+    { title: 'Playing a match', lines: [
+      ['y', 'よろしくお願いします', 'yoroshiku onegai shimasu', 'Before a game: nice to play you'],
+      ['t', 'よろしくお願いします', 'yoroshiku onegai shimasu', 'Same back'],
+      ['y', 'ありがとうございました', 'arigatō gozaimashita', 'After the game: thanks for the game'],
+    ], note: 'Players bow slightly and say these before and after every match, win or lose.' },
+    { title: 'Playing in store', lines: [
+      ['y', '対戦スペースはありますか？', 'taisen supēsu wa arimasu ka?', 'Is there a play area?'],
+      ['t', '一時間三百円です', 'ichi-jikan sanbyaku-en desu', '¥300 per hour'],
+    ] },
+  ]},
+  { id: 'slang', name: 'Casual & slang', jp: 'スラング', ex: [
+    { title: 'Cheers!', lines: [
+      ['y', '乾杯！', 'kanpai!', 'Cheers!'],
+      ['t', '乾杯！', 'kanpai!', 'Cheers!'],
+    ], note: 'Wait until everyone has a drink before the first sip.' },
+    { title: 'This is good', lines: [
+      ['y', 'うまい！', 'umai!', 'So good! (casual)'],
+      ['y', 'おいしそう！', 'oishisō!', 'That looks delicious!'],
+      ['y', 'めっちゃおいしい！', 'meccha oishii!', 'Super tasty!'],
+    ], note: 'うまい is casual and a bit blokey. おいしい works for everyone, anywhere.' },
+    { title: 'Yabai', lines: [
+      ['y', 'やばい！', 'yabai!', 'Crazy! (good or bad)'],
+    ], note: 'Covers everything from "amazing" to "uh oh". Tone and face tell you which.' },
+    { title: 'Seriously?', lines: [
+      ['t', 'マジで？', 'maji de?', 'Seriously?'],
+      ['y', 'マジで！', 'maji de!', 'Seriously!'],
+    ], note: 'マジ means "for real". Very common between friends.' },
+    { title: 'No way!', lines: [
+      ['y', 'うそ！', 'uso!', 'No way! (lit. "a lie!")'],
+      ['y', 'すごい！', 'sugoi!', 'Amazing!'],
+    ] },
+    { title: 'Cute', lines: [
+      ['y', 'かわいい！', 'kawaii!', 'Cute!'],
+      ['y', '超かわいい！', 'chō kawaii!', 'Super cute!'],
+    ], note: '超 (chō) and めっちゃ (meccha) both mean "super" in front of any adjective.' },
+    { title: 'Nice', lines: [
+      ['t', 'いいね！', 'ii ne!', 'Nice!'],
+      ['y', 'でしょ？', 'desho?', 'Right?'],
+    ], note: 'ね at the end asks for agreement, like "…isn\'t it?"' },
+    { title: 'Casual thanks and sorry', lines: [
+      ['y', 'ありがとう', 'arigatō', 'Thanks'],
+      ['y', 'ごめん', 'gomen', 'Sorry (casual)'],
+    ], note: 'Use these with friends. With staff, stick to ありがとうございます and すみません.' },
+    { title: 'Got it', lines: [
+      ['t', '了解！', 'ryōkai!', 'Got it! / Roger!'],
+      ['y', 'なるほど', 'naruhodo', 'I see / That makes sense'],
+    ] },
+    { title: 'How you feel', lines: [
+      ['y', 'お腹すいた', 'onaka suita', 'I\'m hungry'],
+      ['y', '疲れた', 'tsukareta', 'I\'m tired'],
+    ] },
+    { title: 'Good work', lines: [
+      ['t', 'お疲れ様です', 'otsukaresama desu', 'Good work / Thanks for your effort'],
+      ['y', 'お疲れ様です', 'otsukaresama desu', 'Same back'],
+    ], note: 'Said after work, after a long day, or after a tournament round. Always a safe thing to say.' },
+    { title: 'Opening packs', lines: [
+      ['y', '神引き！', 'kami-biki!', 'God pull! (amazing pack)'],
+      ['y', '当たり！', 'atari!', 'A hit!'],
+      ['y', 'ハズレ…', 'hazure…', 'A dud…'],
+    ], note: 'Card players also say 環境 (kankyō) for the meta and ガチ (gachi) for serious or competitive: ガチデッキ = a tryhard deck.' },
+  ]},
 ];
 
 const SIGNS = [
@@ -218,6 +374,21 @@ const SIGNS = [
     ['大盛', 'ōmori', 'Large serving'], ['並', 'nami', 'Regular size'], ['店内', 'tennai', 'Eat in'], ['持ち帰り', 'mochikaeri', 'Takeaway'],
     ['お茶', 'ocha', 'Tea'], ['酒', 'sake', 'Alcohol / sake'],
   ]},
+  { group: 'Card shop', deck: 'cards', items: [
+    ['買取', 'kaitori', 'We buy (cards from you)'], ['販売', 'hanbai', 'For sale'], ['新品', 'shinpin', 'New'], ['中古', 'chūko', 'Used'],
+    ['未開封', 'mikaifū', 'Sealed'], ['在庫', 'zaiko', 'Stock'], ['美品', 'bihin', 'Near mint'], ['傷あり', 'kizu ari', 'Damaged'],
+    ['状態', 'jōtai', 'Condition'], ['日本語版', 'nihongo-ban', 'Japanese version'], ['英語版', 'eigo-ban', 'English version'],
+    ['神話レア', 'shinwa rea', 'Mythic rare'], ['予約', 'yoyaku', 'Pre-order'], ['発売日', 'hatsubaibi', 'Release date'],
+    ['抽選', 'chūsen', 'Lottery (for hot products)'], ['お一人様一点まで', 'ohitori-sama itten made', 'Limit one per person'],
+  ]},
+];
+
+// Katakana you'll see in card shops
+const CARD_WORDS = [
+  ['トレカ', 'toreka', 'Trading cards'], ['ポケカ', 'pokeka', 'Pokémon cards'], ['シングル', 'shinguru', 'Singles'], ['パック', 'pakku', 'Booster pack'],
+  ['ボックス', 'bokkusu', 'Booster box'], ['スリーブ', 'surību', 'Sleeves'], ['デッキ', 'dekki', 'Deck'], ['フォイル', 'foiru', 'Foil'],
+  ['プロモ', 'puromo', 'Promo'], ['レア', 'rea', 'Rare'], ['ショーケース', 'shōkēsu', 'Showcase'], ['ストレージ', 'sutorēji', 'Bulk bin'],
+  ['プレイ用', 'purei-yō', 'Played condition'], ['マジック', 'majikku', 'Magic: The Gathering'],
 ];
 
 // Katakana words you'll see on menus and in shops
